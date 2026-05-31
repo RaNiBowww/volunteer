@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>共享图书管理系统 - 注册</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft Yahei', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* 注册卡片容器 */
+        .register-card {
+            background-color: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* 标题样式 */
+        .register-title {
+            text-align: center;
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        /* 表单组样式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        /* 标签样式 */
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* 输入框样式 */
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        /* 输入框聚焦样式 */
+        .form-control:focus {
+            outline: none;
+            border-color: #409eff;
+            box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+        }
+
+        /* 错误提示样式 */
+        .error-message {
+            color: #f56c6c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* 按钮样式 */
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #409eff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .register-btn:hover {
+            background-color: #337ecc;
+        }
+
+        .register-btn:disabled {
+            background-color: #a0cfff;
+            cursor: not-allowed;
+        }
+
+        /* 登录链接样式 */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #409eff;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 500px) {
+            .register-card {
+                padding: 25px 20px;
+                margin: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <h2 class="register-title">共享图书管理系统</h2>
+        <form id="registerForm">
+            <!-- 用户名输入 -->
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" class="form-control" placeholder="请输入用户名（3-16位字母/数字）" required>
+                <div class="error-message" id="usernameError">用户名格式不正确</div>
+            </div>
+
+            <!-- 密码输入 -->
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" class="form-control" placeholder="请输入密码（6-20位）" required>
+                <div class="error-message" id="passwordError">密码长度需在6-20位之间</div>
+            </div>
+
+            <!-- 确认密码 -->
+            <div class="form-group">
+                <label for="confirmPassword">确认密码</label>
+                <input type="password" id="confirmPassword" class="form-control" placeholder="请再次输入密码" required>
+                <div class="error-message" id="confirmPasswordError">两次输入的密码不一致</div>
+            </div>
+
+            <!-- 邮箱（可选，增强实用性） -->
+            <div class="form-group">
+                <label for="email">邮箱（选填）</label>
+                <input type="email" id="email" class="form-control" placeholder="请输入您的邮箱（用于找回密码）">
+                <div class="error-message" id="emailError">邮箱格式不正确</div>
+            </div>
+
+            <!-- 注册按钮 -->
+            <button type="submit" class="register-btn" id="registerBtn">注册</button>
+        </form>
+
+        <!-- 登录链接 -->
+        <div class="login-link">
+            已有账号？<a href="login.html">立即登录</a>
+        </div>
+    </div>
+
+    <script>
+        // 获取表单元素
+        const registerForm = document.getElementById('registerForm');
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const email = document.getElementById('email');
+        
+        // 获取错误提示元素
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+        const confirmPasswordError = document.getElementById('confirmPasswordError');
+        const emailError = document.getElementById('emailError');
+
+        // 用户名验证规则：3-16位字母或数字
+        function validateUsername() {
+            const reg = /^[a-zA-Z0-9]{3,16}$/;
+            if (!reg.test(username.value)) {
+                usernameError.style.display = 'block';
+                return false;
+            }
+            usernameError.style.display = 'none';
+            return true;
+        }
+
+        // 密码验证规则：6-20位任意字符
+        function validatePassword() {
+            if (password.value.length < 6 || password.value.length > 20) {
+                passwordError.style.display = 'block';
+                return false;
+            }
+            passwordError.style.display = 'none';
+            return true;
+        }
+
+        // 确认密码验证
+        function validateConfirmPassword() {
+            if (confirmPassword.value !== password.value) {
+                confirmPasswordError.style.display = 'block';
+                return false;
+            }
+            confirmPasswordError.style.display = 'none';
+            return true;
+        }
+
+        // 邮箱验证（可选）
+        function validateEmail() {
+            if (email.value === '') return true; // 空值不验证
+            const reg = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            if (!reg.test(email.value)) {
+                emailError.style.display = 'block';
+                return false;
+            }
+            emailError.style.display = 'none';
+            return true;
+        }
+
+        // 绑定输入框实时验证事件
+        username.addEventListener('blur', validateUsername);
+        password.addEventListener('blur', validatePassword);
+        confirmPassword.addEventListener('blur', validateConfirmPassword);
+        email.addEventListener('blur', validateEmail);
+
+        // 表单提交验证
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault(); // 阻止默认提交行为
+
+            // 执行所有验证
+            const isUsernameValid = validateUsername();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+            const isEmailValid = validateEmail();
+
+            // 所有验证通过则提交
+            if (isUsernameValid && isPasswordValid && isConfirmPasswordValid && isEmailValid) {
+                // 按钮加载状态，防止重复提交
+                const registerBtn = document.getElementById('registerBtn');
+                registerBtn.disabled = true;
+                registerBtn.textContent = '注册中...';
+
+                // 调用后端注册接口
+                fetch('http://localhost:5000/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username: username.value,
+                        password: password.value
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    registerBtn.disabled = false;
+                    registerBtn.textContent = '注册';
+                    if (data.code === 200) {
+                        alert(data.msg);
+                        window.location.href = 'login.html'; // 注册成功跳转到登录页
+                    } else {
+                        alert(data.msg); // 显示错误信息
+                    }
+                })
+                .catch(error => {
+                    registerBtn.disabled = false;
+                    registerBtn.textContent = '注册';
+                    console.error('注册请求失败:', error);
+                    alert('网络错误，请稍后重试');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
